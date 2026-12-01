@@ -1,34 +1,146 @@
 AI DATA CENTERS AND HOME ELECTRICITY PRICES
-CS 329E / P29 | Four-minute presentation
+CS 329E / P29 | Four-minute presentation | Speaker notes + Q&A prep
 
-0:00–0:40 | VISUAL 1 — MAP
-- What it shows: Darker states have higher residential electricity rates. Bigger orange circles mark counties with more AI data center capacity.
-- Do: Move the slider from 2018 to 2024 and hover over Shelby, Tennessee. The state rates change while the facility locations stay fixed.
-- Say: “If a large AI data center opens near you, do your electricity rates start climbing faster? The map shows where we might look. To answer the question, we need to compare counties.”
+BEFORE YOU START
+- Open dashboard.html (double-click, any browser). RIGHT arrow = next chart, LEFT arrow = back.
+- Start on the Map. Zoom the browser (Ctrl/Cmd and + or -) until the yellow note at the bottom is visible.
+- Every number you say is on the screen. If you lose your place, read the yellow note.
+- Timing: the talk below is about 3 minutes of speaking (about 380 words), leaving a minute of cushion for clicks and pauses. Do NOT add extra explanation; save it for Q&A.
 
-0:40–1:20 | VISUAL 2 — COUNTY COMPARISON
-- What it shows: Each dot on the left is a county. The orange counties tend to be larger and have higher household incomes. The histogram on the right shows rate growth. The medians were 17.9% in counties with AI data centers and 20.2% elsewhere.
-- Do: Point to the orange dots on the left, then to the two median lines.
-- Say: “The typical data center county saw slower rate growth. These counties also differ in size and income, so the raw comparison gives us a reason to adjust for who we’re comparing.”
+THE ONE-SENTENCE ANSWER (say it at the start and again at the end)
+"We found no clear evidence that hosting an AI data center made a county's electricity prices rise faster, through 2024."
 
-1:20–2:40 | VISUAL 3 — ADJUSTED ESTIMATES (OLS)
-- What it shows: Each dot is the coefficient on Has_Datacenter, which is 1 for a county with an AI data center in our inventory and 0 otherwise. The coefficient is the estimated difference in 2018–2024 residential rate growth, measured in percentage points. The bars are 95% confidence intervals.
-- Do: Point at zero, then walk through the three rows. Hover over the bottom dot. If time allows, show the illustrative annual-bill toggle.
-- Model 1, status only: Compare the two groups’ average growth. The estimate is −2.32 points, with an interval that crosses zero.
-- Model 2, add population and income: Account for log population and median household income. The estimate is −5.39 points, with the whole interval below zero.
-- Model 3, add state fixed effects: Give each state its own baseline for residential rate growth, while keeping the population and income controls. That baseline cancels out when comparing two counties in the same state at the same population and income. The shared data center coefficient is +1.31 points, with an interval of −1.88 to +4.50.
-- Say: “Each row estimates the same data center coefficient with a different comparison. Once we account for which state a county is in, the estimate flips positive and the interval crosses zero. The same-state estimate leaves slower growth, no gap, and faster growth all plausible.”
+===================================================================
+THE TALK
+===================================================================
 
-2:40–3:15 | VISUAL 4 — POWER CAPACITY
-- What it shows: Each dot is a county with an AI data center. Farther right means more capacity. Above zero means faster rate growth than its state benchmark.
-- Do: Show the zero line, then switch to log scale to spread out smaller sites.
-- Say: “Maybe the very biggest hubs are different. The trend tilts upward, but the relationship is too uncertain to conclude that bigger hubs consistently saw faster rate growth.”
+0:00-0:30 | INTRO (Map is on screen, do not touch it yet)
+SAY: "When you use AI, a computer in a giant building does the work, and that building uses as much electricity as thousands of homes. People worry those buildings push up everyone's electric bill. So we asked: do counties with AI data centers see their prices rise faster than other counties? Short answer: we found no clear evidence that they do."
 
-3:15–4:00 | VISUAL 5 — PRICE TRENDS AND TAKEAWAY
-- What it shows: Both groups’ rates rose. The shaded period is 2022–2024. The percent view puts both groups at the same starting point in 2018.
-- Do: Click Change since 2018 (%) and point to the shaded period.
-- Say: “During the AI buildout, data center counties didn’t overtake the comparison group in growth since 2018. Taken together, the charts give us no clear evidence that hosting an AI data center increased residential rate growth through 2024. Local wholesale prices and later retail rates are the next places we’d look.”
+0:30-1:00 | CHART 1: MAP
+DO: Drag the slider from 2018 to 2024.
+SAY: "Orange circles are counties with an AI data center. Bigger means more power. The blue shows what an average home pays in each state. Slide forward and prices rise almost everywhere, so the real question is whether the orange places rise faster."
 
-Q&A BACKUP
-- State effects: Each state gets a fitted baseline for electricity rate growth at the same population and income. The model estimates one shared data center coefficient across states.
-- Bill toggle: The study tracks rates per kilowatt-hour. The dollar view translates the estimate at an assumed annual usage of 10,791 kWh.
+1:00-1:30 | CHART 2: COUNTY COMPARISON  (right arrow)
+DO: Point to the orange dots on the left, then the two dashed lines on the right.
+SAY: "First, are these counties like the others? Not quite. Data center counties are bigger and wealthier. From 2018 to 2024, a typical data center county's price rose 18 percent, and a typical other county's rose 20. So no sign of being hit harder, but because the counties differ, we need a fairer comparison."
+
+1:30-2:40 | CHART 3: MAIN RESULT  (right arrow) -- spend the most time here
+DO: Point at the center line, then go row by row from the top.
+SAY: "Each dot is our best estimate of how much faster prices grew in data center counties. The line is the range that fits the data. If it crosses the center line, we can't tell it apart from zero.
+Top row, all counties: crosses zero. No clear difference.
+Middle row, similar size and income: it looks like data centers lower prices. But this ignores which state a county is in, and states have very different prices.
+Bottom row, our fairest test, same state and similar size and income: about plus 1.3 points, and the line crosses zero. The data can't rule out a small drop, no change, or a small rise."
+
+2:40-3:10 | CHART 4: POWER CAPACITY  (right arrow)
+DO: Point to the zero line.
+SAY: "Maybe only the biggest data centers matter. Each dot is a county. Further right means more power; higher means prices rose faster than the rest of its state. The trend tilts up slightly but the dots are scattered, and it could easily be chance. The biggest, Shelby, is above zero, but the second biggest, Licking, sits right on zero."
+
+3:10-3:50 | CHART 5: PRICE TRENDS AND TAKEAWAY  (right arrow)
+DO: Point to the shaded 2022-2024 band.
+SAY: "Over time, prices rose in both groups, and the orange line doesn't pull away during the AI buildout years. So, through 2024, we found no clear evidence that hosting an AI data center made prices rise faster. The limits: only 45 data center counties, and data that ends in 2024. Next step: wholesale prices and newer data."
+
+(If you are running short on time, cut the Chart 4 talk to one sentence: "The biggest data centers don't clearly see bigger price jumps either.")
+
+===================================================================
+IF ASKED DURING THE TALK (short answers)
+===================================================================
+- What is a percentage point? "Plus 1.3 points means prices grew 21.3 percent instead of 20."
+- What is a confidence interval? "The range of answers that fit the data. If it includes zero, we can't rule out no effect."
+- Dollars? Click "Dollars on a yearly bill" on Chart 3: "About +$16 a year for a typical home, range about -$23 to +$56, assuming 10,791 kWh a year."
+- Why not trust the middle row? "It compares counties in different states, and state prices differ for reasons unrelated to data centers: fuel mix, regulation."
+- Log scale? "It spreads out the small sites so you can see them; each step is about 3 times bigger."
+
+===================================================================
+Q&A PREP: THE DATA
+===================================================================
+Q: What data did you use, and where is it from?
+A: Four pieces. (1) Electricity prices: EIA Form 861, the US government's annual utility survey, 2018-2024. (2) Population: US Census. (3) Median household income: Census, 2022. (4) A list of AI data center locations and their power capacity (MW) that we assembled in the project (the 46-site inventory). [CONFIRM with Aadi: exact original source of the inventory file.]
+
+Q: How did you calculate the price?
+A: Price = what utilities collected from homes (revenue) divided by the electricity they sold (sales) for residential customers. EIA reports dollars per megawatt-hour; dividing by 10 gives cents per kWh, the unit on a bill.
+
+Q: How did you get from utilities to counties?
+A: The EIA reports by utility, so we attach each utility's residential price to the counties it serves. [CONFIRM with Aadi: exact mapping method in the notebook, cell 2, and how counties served by several utilities were handled.]
+
+Q: What is the outcome you measure?
+A: The percent change in the residential price from 2018 to 2024 in each county.
+
+Q: Are the prices adjusted for inflation?
+A: No, they are nominal. That is fine for this comparison, because both groups face the same inflation, so the gap between them is what we look at. It does mean the 18 to 22 percent growth figures include inflation.
+
+Q: Who is in the data center group, and who is the comparison group?
+A: 45 counties with an AI data center in our inventory (the list has 46 sites; one had no usable price data) versus 2,122 counties without. [CONFIRM which site was dropped.]
+
+Q: Why median in Chart 2 but average in Chart 5?
+A: Chart 2 uses the typical (median) county so a few extreme counties don't distort it: 18% vs 20%. Chart 5 plots the average price level over time: 19% vs 22%. Both say the same thing: data center counties did not rise faster.
+
+Q: What is a megawatt, and how big is that?
+A: A measure of power. One megawatt running all year is roughly what 800 homes use, using the average home use of 10,791 kWh a year. This is a rough illustration, not a measure of what each site actually uses.
+
+===================================================================
+Q&A PREP: THE REASONING
+===================================================================
+Q: Why compare data center counties to other counties at all?
+A: We can't see what prices would have been without the data center, so we use similar counties as the stand-in. That is the standard "treatment versus control" idea.
+
+Q: Why did you add population and income?
+A: Data center counties are bigger and wealthier (Chart 2), and size and income can affect how fast prices change. Controlling for them compares like with like.
+
+Q: Why compare within the same state?
+A: Each state has its own regulation, fuel mix and price trend. Without it, a data center county in a state where prices rose slowly looks "good" just because of the state. State fixed effects compare each county only to counties in its own state.
+
+Q: The middle row shows a clear drop. Why do you ignore it?
+A: It leaves out state. Data center counties are concentrated in states with slower price growth, so the drop is probably about states, not data centers. Once we add state, it disappears. We show it on purpose to be honest about it.
+
+Q: Why is your answer "no clear evidence" and not "data centers don't raise prices"?
+A: Because the range (about -1.9 to +4.5 points) includes zero but isn't tiny. It can't rule out a small rise. The top of the range, +4.5 points, is about half a cent per kWh, roughly $56 a year for a typical home. So: not detectable, and at most modest in this data.
+
+Q: Is a null result a failure?
+A: No. It answers the question we were asked, and it matters because many people assume the opposite. We just state its limits.
+
+Q: Why 2022 to 2024 as the "AI buildout"?
+A: That's when large-scale AI data center construction took off after generative AI went mainstream. It's a shaded guide on the chart, not something the statistics depend on. [CONFIRM with Aadi if a different justification was used.]
+
+Q: Did you try other methods?
+A: Yes, two checks. (1) A difference-in-differences model comparing each county before and after 2022, with county and year effects. (2) A random forest to see which factors predict price growth, tested by holding out whole states. Neither changed the conclusion. [Have the exact DiD and random forest numbers from the notebook ready if pushed.]
+
+Q: Why a random forest? Isn't that overkill?
+A: It makes no straight-line assumptions, so it's a check that our simple models aren't missing something. It's supporting evidence, not our main result.
+
+Q: Does your analysis show data centers don't cause price increases? (causality)
+A: No. This is observational. We show no clear difference in price growth between similar places. We did not run an experiment, so we can't prove cause, and other differences between counties could still be at work.
+
+Q: Could data centers have chosen places with cheap, stable power? (reverse causality / selection)
+A: Yes, and Chart 5 hints at it: data center counties started cheaper. Companies pick sites with cheap power and room to grow. We handle part of this with state and size controls, but not all of it.
+
+===================================================================
+Q&A PREP: LIMITATIONS (say these before they ask)
+===================================================================
+- Small sample: 45 data center counties, so only fairly large effects would show up clearly.
+- Timing: prices end in 2024. Many data centers are new, and rate increases can take years to show up in bills (rate cases, power contracts).
+- Retail prices, not wholesale: data centers may affect wholesale prices first, before bills change. Natural next step.
+- County level: electricity markets cross county lines, so effects can spread to neighboring counties we count as "controls."
+- Nominal prices, not adjusted for inflation (fine for the comparison, see above).
+- Capacity is a list of sites, not measured actual electricity use. [CONFIRM whether the inventory has opening dates.]
+- Facility list may be incomplete.
+
+If asked "what would change your mind?": "More data center counties, or newer data showing prices pulling away after 2024."
+
+===================================================================
+GLOSSARY (read once before presenting)
+===================================================================
+- AI data center: a large building full of computers that run AI. Uses lots of electricity.
+- kWh (kilowatt-hour): the unit on an electric bill. The average US home uses about 10,791 a year.
+- MW (megawatt): a measure of power, 1,000 kilowatts. One MW all year is about what 800 homes use.
+- Cents per kWh: the price of electricity.
+- Percentage point: the gap between two percentages. 21% vs 20% is 1 point.
+- Control / comparison county: a county without a data center, used as the stand-in for "what would have happened."
+- Confidence interval (95%): the range of answers that fit the data. Includes zero = can't tell it apart from no effect.
+- p-value: how likely a pattern this strong is by chance alone. Small (under 0.05) = unlikely chance. 0.16 = could easily be chance.
+- Correlation (r): how tightly dots follow a straight line, from -1 to +1. 0 = no pattern.
+- Same-state comparison (state fixed effects): comparing each county only with counties in its own state.
+- Log scale: an axis where each step is a multiple (about 3x) instead of an equal amount, so small and large values both fit.
+- Nominal price: not adjusted for inflation.
+- Difference-in-differences: comparing how the data center counties changed before vs. after 2022 against how the others changed over the same time.
+- Random forest: a machine-learning method that combines many decision trees. Used here as a check.
