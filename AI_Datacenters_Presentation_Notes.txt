@@ -1,0 +1,34 @@
+AI DATA CENTERS AND HOME ELECTRICITY PRICES
+CS 329E / P29 | Four-minute presentation
+
+0:00–0:40 | VISUAL 1 — MAP
+- What it shows: Darker states have higher residential electricity rates. Bigger orange circles mark counties with more AI data center capacity.
+- Do: Move the slider from 2018 to 2024 and hover over Shelby, Tennessee. The state rates change while the facility locations stay fixed.
+- Say: “If a large AI data center opens near you, do your electricity rates start climbing faster? The map shows where we might look. To answer the question, we need to compare counties.”
+
+0:40–1:20 | VISUAL 2 — COUNTY COMPARISON
+- What it shows: Each dot on the left is a county. The orange counties tend to be larger and have higher household incomes. The histogram on the right shows rate growth. The medians were 17.9% in counties with AI data centers and 20.2% elsewhere.
+- Do: Point to the orange dots on the left, then to the two median lines.
+- Say: “The typical data center county saw slower rate growth. These counties also differ in size and income, so the raw comparison gives us a reason to adjust for who we’re comparing.”
+
+1:20–2:40 | VISUAL 3 — ADJUSTED ESTIMATES (OLS)
+- What it shows: Each dot is the coefficient on Has_Datacenter, which is 1 for a county with an AI data center in our inventory and 0 otherwise. The coefficient is the estimated difference in 2018–2024 residential rate growth, measured in percentage points. The bars are 95% confidence intervals.
+- Do: Point at zero, then walk through the three rows. Hover over the bottom dot. If time allows, show the illustrative annual-bill toggle.
+- Model 1, status only: Compare the two groups’ average growth. The estimate is −2.32 points, with an interval that crosses zero.
+- Model 2, add population and income: Account for log population and median household income. The estimate is −5.39 points, with the whole interval below zero.
+- Model 3, add state fixed effects: Give each state its own baseline for residential rate growth, while keeping the population and income controls. That baseline cancels out when comparing two counties in the same state at the same population and income. The shared data center coefficient is +1.31 points, with an interval of −1.88 to +4.50.
+- Say: “Each row estimates the same data center coefficient with a different comparison. Once we account for which state a county is in, the estimate flips positive and the interval crosses zero. The same-state estimate leaves slower growth, no gap, and faster growth all plausible.”
+
+2:40–3:15 | VISUAL 4 — POWER CAPACITY
+- What it shows: Each dot is a county with an AI data center. Farther right means more capacity. Above zero means faster rate growth than its state benchmark.
+- Do: Show the zero line, then switch to log scale to spread out smaller sites.
+- Say: “Maybe the very biggest hubs are different. The trend tilts upward, but the relationship is too uncertain to conclude that bigger hubs consistently saw faster rate growth.”
+
+3:15–4:00 | VISUAL 5 — PRICE TRENDS AND TAKEAWAY
+- What it shows: Both groups’ rates rose. The shaded period is 2022–2024. The percent view puts both groups at the same starting point in 2018.
+- Do: Click Change since 2018 (%) and point to the shaded period.
+- Say: “During the AI buildout, data center counties didn’t overtake the comparison group in growth since 2018. Taken together, the charts give us no clear evidence that hosting an AI data center increased residential rate growth through 2024. Local wholesale prices and later retail rates are the next places we’d look.”
+
+Q&A BACKUP
+- State effects: Each state gets a fitted baseline for electricity rate growth at the same population and income. The model estimates one shared data center coefficient across states.
+- Bill toggle: The study tracks rates per kilowatt-hour. The dollar view translates the estimate at an assumed annual usage of 10,791 kWh.
